@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #0e1611;
+  --color-forest-900: #16221a;
+  --color-forest-800: #1f3126;
+  --color-forest-700: #2c4435;
+  --color-earth-950: #12100d;
+  --color-earth-900: #1c1813;
+  --color-earth-800: #2a231b;
+  --color-earth-700: #3d3226;
+  --color-iron-800: #2b2e30;
+  --color-iron-600: #55595c;
+  --color-iron-400: #8a8e91;
+  --color-parchment-100: #f3ead6;
+  --color-parchment-200: #e5d8bc;
+  --color-parchment-300: #cbb994;
+  --color-parchment-400: #9f8c69;
+  --color-crimson-900: #451513;
+  --color-crimson-700: #6f221d;
+  --color-crimson-500: #92332a;
+  --color-gold-600: #8d6e34;
+  --color-gold-500: #b18d47;
+  --color-gold-400: #cfb06d;
+
+  --font-display: "Cinzel", "Noto Serif SC", Georgia, serif;
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Noto Sans SC", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #12100d;
+  color: #e5d8bc;
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: #12100d;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-body {
+  font-family: var(--font-serif);
+}
+
+/* Subtle aged parchment & stone surface helpers */
+.parchment-panel {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(207, 176, 109, 0.08), transparent 45%),
+    linear-gradient(180deg, rgba(35, 29, 22, 0.94) 0%, rgba(23, 19, 15, 0.97) 100%);
+  border: 1px solid rgba(177, 141, 71, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 234, 214, 0.06),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.vellum-card {
+  background:
+    radial-gradient(ellipse at top left, rgba(243, 234, 214, 0.14), transparent 55%),
+    linear-gradient(160deg, #272018 0%, #1a1611 100%);
+  border: 1px solid rgba(203, 185, 148, 0.2);
+}
+
+.hairline-gold {
+  background: linear-gradient(90deg, transparent, rgba(177, 141, 71, 0.55), transparent);
+  height: 1px;
+}
+
+/* Atmospheric mist drift */
+@keyframes mistDrift {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1.04);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0) scale(1.08);
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1.04);
+    opacity: 0.32;
+  }
+}
+
+@keyframes rainFall {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  100% {
+    transform: translate3d(-60px, 100vh, 0);
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  35% {
+    opacity: 0.96;
+    transform: scale(1.03);
+  }
+  70% {
+    opacity: 0.78;
+    transform: scale(0.98);
+  }
+}
+
+.animate-mist {
+  animation: mistDrift 26s ease-in-out infinite;
+}
+
+.animate-candle {
+  animation: candleFlicker 4.5s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #14110e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d3226;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6f5934;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mist,
+  .animate-candle {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
