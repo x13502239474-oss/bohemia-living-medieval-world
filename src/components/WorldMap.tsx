@@ -12,6 +12,8 @@ import {
   Church,
   Home,
   Flame,
+  Lock,
+  Unlock,
 } from 'lucide-react';
 import type { CharacterData, LocationData } from '../types/world';
 
@@ -46,10 +48,11 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 }) => {
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [isLocked, setIsLocked] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
   const [filter, setFilter] = useState<MapFilter>('all');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const dragStartRef = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
+  const dragStartRef = useRef<{ x: number; y: number; panX: number; panY: number; moved: boolean } | null>(null);
 
   const selectedLocation = useMemo(
     () => locations.find((l) => l.id === selectedLocationId) ?? locations[0],
@@ -69,11 +72,12 @@ export const WorldMap: React.FC<WorldMapProps> = ({
 
   const focusOnLocation = (loc: LocationData) => {
     onSelectLocation(loc.id);
-    // Smoothly pan toward selected location in SVG 1000x700 coordinate space
-    const targetZoom = Math.max(zoom, 1.28);
+    // Keep map completely steady when locked so mobile taps never cause disorienting jumps
+    if (isLocked) return;
+    const targetZoom = Math.max(zoom, 1.25);
     setZoom(targetZoom);
-    const offsetX = (500 - loc.mapCoords.x) * 0.52;
-    const offsetY = (350 - loc.mapCoords.y) * 0.52;
+    const offsetX = (500 - loc.mapCoords.x) * 0.48;
+    const offsetY = (350 - loc.mapCoords.y) * 0.48;
     setPan({
       x: Math.max(-240, Math.min(240, offsetX)),
       y: Math.max(-180, Math.min(180, offsetY)),
@@ -81,20 +85,24 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isLocked) return;
     if ((e.target as HTMLElement).closest('button[data-marker="true"]')) return;
-    setIsDragging(true);
     dragStartRef.current = {
       x: e.clientX,
       y: e.clientY,
       panX: pan.x,
       panY: pan.y,
+      moved: false,
     };
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging || !dragStartRef.current) return;
+    if (isLocked || !dragStartRef.current) return;
     const dx = e.clientX - dragStartRef.current.x;
     const dy = e.clientY - dragStartRef.current.y;
+    if (!dragStartRef.current.moved && Math.hypot(dx, dy) < 8) return;
+    dragStartRef.current.moved = true;
+    setIsDragging(true);
     setPan({
       x: Math.max(-320, Math.min(320, dragStartRef.current.panX + dx)),
       y: Math.max(-240, Math.min(240, dragStartRef.current.panY + dy)),
@@ -107,15 +115,17 @@ export const WorldMap: React.FC<WorldMapProps> = ({
   };
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (isLocked) return;
     if (!e.ctrlKey && Math.abs(e.deltaY) < 40) return;
     e.preventDefault();
     const delta = e.deltaY > 0 ? -0.15 : 0.15;
-    setZoom((z) => Math.max(0.85, Math.min(2.2, +(z + delta).toFixed(2))));
+    setZoom((z) => Math.max(0.9, Math.min(2.2, +(z + delta).toFixed(2))));
   };
 
   const resetView = () => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
+    setIsLocked(true);
   };
 
   // Deduplicated road segments between connected locations
@@ -188,11 +198,46 @@ export const WorldMap: React.FC<WorldMapProps> = ({
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         {/* Interactive 15th-Century Map Viewport */}
         <div className="relative xl:col-span-8 overflow-hidden border border-[#b18d47]/40 bg-[#1a1510] shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
-          {/* Map Controls Overlay */}
-          <div className="absolute top-4 right-4 z-20 flex flex-col gap-1.5">
+          {/* Map Lock / Unlock Toggle (Top Left) */}
+          <div className="absolute top-3 left-3 z-20 flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setZoom((z) => Math.min(2.2, +(z + 0.2).toFixed(2)))}
+              onClick={() => {
+                if (!isLocked) {
+                  resetView();
+                } else {
+                  setIsLocked(false);
+                }
+              }}
+              className={`flex items-center gap-1.5 border px-3 py-1.5 text-xs backdrop-blur-sm transition cursor-pointer ${
+                isLocked
+                  ? 'border-[#b18d47]/65 bg-[#17130e]/90 text-[#f3ead6] hover:bg-[#2a2217]'
+                  : 'border-[#722620] bg-[#451513]/90 text-[#f3ead6] hover:bg-[#5c1c19]'
+              }`}
+              title={isLocked ? '点击解锁自由拖动与缩放' : '点击固定舆图并回正'}
+            >
+              {isLocked ? (
+                <>
+                  <Lock className="h-3.5 w-3.5 text-[#cfb06d]" />
+                  <span>舆图已固定 · 点此解锁拖动</span>
+                </>
+              ) : (
+                <>
+                  <Unlock className="h-3.5 w-3.5 text-[#cfb06d]" />
+                  <span>自由拖动中 · 点此固定回正</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {/* Map Controls Overlay (Shown when unlocked, or clicking zoom automatically unlocks) */}
+          <div className="absolute top-3 right-3 z-20 flex flex-col gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setIsLocked(false);
+                setZoom((z) => Math.min(2.2, +(z + 0.2).toFixed(2)));
+              }}
               className="border border-[#b18d47]/45 bg-[#17130e]/90 p-2 text-[#e5d8bc] hover:bg-[#2a2217] cursor-pointer"
               title="放大地图"
             >
@@ -200,7 +245,13 @@ export const WorldMap: React.FC<WorldMapProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => setZoom((z) => Math.max(0.85, +(z - 0.2).toFixed(2)))}
+              onClick={() => {
+                const nextZoom = Math.max(1, +(zoom - 0.2).toFixed(2));
+                setZoom(nextZoom);
+                if (nextZoom === 1) {
+                  setPan({ x: 0, y: 0 });
+                }
+              }}
               className="border border-[#b18d47]/45 bg-[#17130e]/90 p-2 text-[#e5d8bc] hover:bg-[#2a2217] cursor-pointer"
               title="缩小地图"
             >
@@ -210,7 +261,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
               type="button"
               onClick={resetView}
               className="border border-[#b18d47]/45 bg-[#17130e]/90 p-2 text-[#e5d8bc] hover:bg-[#2a2217] cursor-pointer"
-              title="重置视图"
+              title="回正并固定舆图"
             >
               <RotateCcw className="h-4 w-4" />
             </button>
@@ -230,18 +281,24 @@ export const WorldMap: React.FC<WorldMapProps> = ({
               <span className="inline-block h-2 w-2 rounded-full bg-[#722620] border border-[#cfb06d]" />
               事件/附属建筑
             </span>
-            <span className="text-[#9f8c69]">拖动平移 · 按钮缩放</span>
+            <span className="text-[#9f8c69]">
+              {isLocked ? '已固定（直接点选地点）' : '已解锁（可拖动平移与缩放）'}
+            </span>
           </div>
 
-          {/* Draggable / Zoomable Map Surface */}
+          {/* Fixed-by-default / Optional Draggable Map Surface */}
           <div
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerUp}
             onWheel={handleWheel}
-            className={`relative h-[500px] sm:h-[600px] w-full overflow-hidden touch-none ${
-              isDragging ? 'cursor-grabbing' : 'cursor-grab'
+            className={`relative h-[360px] sm:h-[520px] lg:h-[600px] w-full overflow-hidden ${
+              isLocked
+                ? 'touch-pan-y cursor-default'
+                : isDragging
+                  ? 'touch-none cursor-grabbing'
+                  : 'touch-none cursor-grab'
             }`}
           >
             <motion.div
