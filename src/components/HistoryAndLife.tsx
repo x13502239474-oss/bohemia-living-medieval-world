@@ -227,7 +227,7 @@ export const MedievalLifeView: React.FC<MedievalLifeViewProps> = ({
         <div className="xl:col-span-8 relative overflow-hidden border border-[#b18d47]/40 bg-[#14100c]">
           <div className="relative h-[380px] sm:h-[520px] w-full">
             <img
-              src="/images/life-tavern.jpg"
+              src="./images/life-tavern.jpg"
               alt="15世纪波西米亚雨夜酒馆内景"
               loading="lazy"
               className="h-full w-full object-cover"

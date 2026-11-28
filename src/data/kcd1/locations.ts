@@ -23,7 +23,7 @@ export const KCD1_LOCATIONS: LocationData[] = [
     ambientPreset: 'castle',
     accentColor: '#b18d47',
     layoutStyle: 'rattay',
-    heroImage: '/images/loc-rattay.jpg',
+    heroImage: './images/loc-rattay.jpg',
     mediaLabel: '艺术化历史复原 · 15世纪初萨扎瓦河畔拉泰山脊风貌',
     subAreas: [
       {
@@ -118,7 +118,7 @@ export const KCD1_LOCATIONS: LocationData[] = [
     ambientPreset: 'forest',
     accentColor: '#6f7c6e',
     layoutStyle: 'talmberg',
-    heroImage: '/images/loc-talmberg.jpg',
+    heroImage: './images/loc-talmberg.jpg',
     mediaLabel: '艺术化历史复原 · 15世纪塔尔木堡石砌要塞与外围聚落',
     subAreas: [
       {
@@ -200,7 +200,7 @@ export const KCD1_LOCATIONS: LocationData[] = [
     ambientPreset: 'monastery',
     accentColor: '#9f8c69',
     layoutStyle: 'sasau',
-    heroImage: '/images/loc-sasau.jpg',
+    heroImage: './images/loc-sasau.jpg',
     mediaLabel: '艺术化历史复原 · 15世纪莎邵本笃会修道院与未完工钟楼',
     subAreas: [
       {
@@ -283,7 +283,7 @@ export const KCD1_LOCATIONS: LocationData[] = [
     ambientPreset: 'forest',
     accentColor: '#7d8a5a',
     layoutStyle: 'uzhitz',
-    heroImage: '/images/loc-uzhitz.jpg',
+    heroImage: './images/loc-uzhitz.jpg',
     mediaLabel: '艺术化历史复原 · 15世纪乌兹茨乡村教堂与农舍',
     subAreas: [
       {
@@ -364,14 +364,14 @@ export const KCD1_LOCATIONS: LocationData[] = [
     ambientPreset: 'rain',
     accentColor: '#92332a',
     layoutStyle: 'skalitz',
-    heroImage: '/images/loc-skalitz-peace.jpg',
+    heroImage: './images/loc-skalitz-peace.jpg',
     mediaLabel: '艺术化历史复原 · 1403年战前/战后双状态对比（区分历史复原与游戏剧情）',
     stateVariants: [
       {
         id: 'before',
         label: '1403年春 · 袭击前',
         yearLabel: '1403年3月 · 战前复原',
-        image: '/images/loc-skalitz-peace.jpg',
+        image: './images/loc-skalitz-peace.jpg',
         caption: '艺术化历史复原：袭击前的银斯卡里茨与山顶城堡',
         description:
           '木栅围合的采矿小镇秩序井然：铁匠马丁的炉火终日不息，矿工们在山谷坑道采掘银矿，拉德季领主的卫队驻守在山顶石堡之中。',
@@ -380,7 +380,7 @@ export const KCD1_LOCATIONS: LocationData[] = [
         id: 'after',
         label: '1403年3月后 · 战火废墟',
         yearLabel: '1403年3月23日后 · 废墟遗迹',
-        image: '/images/loc-skalitz-ruins.jpg',
+        image: './images/loc-skalitz-ruins.jpg',
         caption: '艺术化历史复原：西吉斯蒙德与库曼军队洗劫后的焦土废墟',
         description:
           '木栅焚毁、屋舍化为焦炭，昔日市集成为强盗与库曼散兵出没的危险废墟。幸存者四散逃往拉泰、莎邵与塔尔木堡，留下一段难以愈合的创伤记忆。',
@@ -495,7 +495,7 @@ export const KCD1_LOCATIONS: LocationData[] = [
     ambientPreset: 'forest',
     accentColor: '#8d6e34',
     layoutStyle: 'settlement',
-    heroImage: '/images/loc-neuhof.jpg',
+    heroImage: './images/loc-neuhof.jpg',
     mediaLabel: '艺术化历史复原 · 15世纪新屯贵族马场与林缘牧场',
     subAreas: [
       { id: 'neuhof-stables', name: '主马厩与育马栏', englishName: 'Main Stables', role: '领地马匹繁育中心', description: '成排的木质马厩与饮水槽，佐拉（Zora）在丈夫遇害后艰难维系马场运转。', x: 48, y: 45, highlights: ['良种战马交易', '马厩遇袭现场'] },
@@ -606,7 +606,7 @@ export const KCD1_LOCATIONS: LocationData[] = [
     ambientPreset: 'forest',
     accentColor: '#78623d',
     layoutStyle: 'settlement',
-    heroImage: '/images/loc-pribyslavitz.jpg',
+    heroImage: './images/loc-pribyslavitz.jpg',
     mediaLabel: '艺术化历史复原 · 普里比斯拉维茨林间遗址与重建（含官方DLC《废土新生》标注）',
     isDlcRelated: true,
     dlcNote: '聚落重建与执达官经营系统属于《天国：拯救》第一部 DLC《废土新生（From the Ashes）》内容；本篇主线中该地为“火焰洗礼”战役发生地。',
@@ -639,7 +639,7 @@ export const KCD1_LOCATIONS: LocationData[] = [
     ambientPreset: 'forest',
     accentColor: '#567068',
     layoutStyle: 'settlement',
-    heroImage: '/images/loc-ledetchko.jpg',
+    heroImage: './images/loc-ledetchko.jpg',
     mediaLabel: '艺术化历史复原 · 15世纪洛德茨科萨扎瓦河畔水车磨坊',
     subAreas: [
       { id: 'ledetchko-mill', name: '河畔水力磨坊', englishName: 'Riverside Mill', role: '谷物碾磨与河岸标志', description: '借萨扎瓦河水流驱动巨型木轮，将周边村落的麦子磨成面粉。', x: 46, y: 52, highlights: ['中世纪水力磨坊', '河岸浅滩木桥'] },
@@ -672,7 +672,7 @@ export const KCD1_LOCATIONS: LocationData[] = [
     ambientPreset: 'castle',
     accentColor: '#b18d47',
     layoutStyle: 'settlement',
-    heroImage: '/images/loc-pirkstein.jpg',
+    heroImage: './images/loc-pirkstein.jpg',
     mediaLabel: '拉泰附属建筑专题 · 艺术化历史复原（皮尔克施泰因悬崖堡垒）',
     subAreas: [
       { id: 'pirk-tower', name: '悬崖主塔与领主寝室', englishName: 'Manor Keep', role: '汉斯·卡蓬世袭居所', description: '塔内设有壁炉、挂毯与武器架，体现年轻贵族的身份与审美。', x: 50, y: 40, highlights: ['皮尔克施泰因家徽', '汉斯·卡蓬寝居'] },

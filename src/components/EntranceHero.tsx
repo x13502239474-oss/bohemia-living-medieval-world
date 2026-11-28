@@ -48,7 +48,7 @@ export const EntranceHero: React.FC<EntranceHeroProps> = ({
       <motion.div
         className="absolute inset-[-3%] bg-cover bg-center"
         style={{
-          backgroundImage: "url('/images/hero-bohemia.jpg')",
+          backgroundImage: "url('./images/hero-bohemia.jpg')",
         }}
         animate={
           prefersReducedMotion

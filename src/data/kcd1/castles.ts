@@ -9,7 +9,7 @@ export const KCD1_CASTLES: CastleData[] = [
     typeLabel: '领地主堡 · 军政中枢',
     lordship: '莱帕的汉努什（监护执政） / 皮尔克施泰因的汉斯·卡蓬（世袭继承人）',
     status1403: '完好且高度戒备，1403年萨扎瓦地区反西吉斯蒙德贵族的核心议事基地',
-    image: '/images/loc-rattay.jpg',
+    image: './images/loc-rattay.jpg',
     mediaLabel: '艺术化历史复原 · 拉泰上城与山脊防线',
     overview:
       '矗立在拉泰山脊东北最高点，扼守进入城镇的主驿道。与仅具军事功能的纯要塞不同，拉泰上城融合了城墙防御、贵族政治议事厅与城镇行政管理功能，是萨扎瓦河谷最具权威的权力象征。',
@@ -31,7 +31,7 @@ export const KCD1_CASTLES: CastleData[] = [
     typeLabel: '贵族庄园堡垒 · 拉泰南翼',
     lordship: '皮尔克施泰因的汉斯·卡蓬（Jan Ptáček）世袭领地，拉德季·科比拉暂驻',
     status1403: '保存完好，兼具贵族私宅与拉泰西南端防线职能',
-    image: '/images/loc-pirkstein.jpg',
+    image: './images/loc-pirkstein.jpg',
     mediaLabel: '艺术化历史复原 · 拉泰西南悬崖皮尔克施泰因塔楼与石拱桥',
     overview:
       '皮尔克施泰因并非独立城镇，而是矗立在拉泰西南端险峻岩石岬角上的独立贵族庄园堡垒。它体量紧凑而精巧，既是汉斯·卡蓬家族身份的实体见证，也是1403年流亡中的拉德季·科比拉安身立命之所。',
@@ -52,7 +52,7 @@ export const KCD1_CASTLES: CastleData[] = [
     typeLabel: '山丘军事要塞',
     lordship: '塔尔木堡的迪维什领主',
     status1403: '经历伊斯特万·托特突袭占领与联军配重投石机围城战',
-    image: '/images/loc-talmberg.jpg',
+    image: './images/loc-talmberg.jpg',
     mediaLabel: '艺术化历史复原 · 塔尔木堡石砌城墙与木制护廊',
     overview:
       '典型的13-14世纪波西米亚防御型石堡。它不追求城镇商业繁华，一切布局皆服务于军事固守：陡坡、干壕、吊桥、双层城垣与高耸内堡层层递进，守护着北部通往布拉格与库特纳霍拉的林间道路。',
@@ -73,7 +73,7 @@ export const KCD1_CASTLES: CastleData[] = [
     typeLabel: '王室矿区山丘堡垒',
     lordship: '国王瓦茨拉夫四世（拉德季·科比拉代管）',
     status1403: '1403年3月23日遭西吉斯蒙德大军攻陷并焚毁，沦为废墟',
-    image: '/images/loc-skalitz-ruins.jpg',
+    image: './images/loc-skalitz-ruins.jpg',
     mediaLabel: '艺术化历史复原 · 1403年战火后的斯卡里茨城堡遗迹',
     overview:
       '守护银矿产区的王室据点，位于城镇高坡之上。其防御规模远不如塔尔木堡或拉泰上城，外城以木栅为主、核心为小型石砌内堡，在面对西吉斯蒙德数千大军时终究无力久守。',
@@ -93,7 +93,7 @@ export const KCD1_CASTLES: CastleData[] = [
     typeLabel: '本笃会修道院与防御性院墙',
     lordship: '本笃会莎邵修道院院长（管理官塞巴斯蒂安兼理世俗事务）',
     status1403: '哥特式教堂扩建工程进行中，内部隐现政治与宗教暗流',
-    image: '/images/loc-sasau.jpg',
+    image: './images/loc-sasau.jpg',
     mediaLabel: '艺术化历史复原 · 莎邵修道院建筑群与未完工石塔',
     overview:
       '虽非世俗领主城堡，但莎邵修道院凭借厚重的石砌外墙、独立司法权与庞大庄园资产，在萨扎瓦河谷拥有堪比大贵族的影响力。其建筑布局严格遵循中世纪本笃会规制，将神圣礼拜、知识抄录与世俗工坊清晰分层。',
